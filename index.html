@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061714">
+  <title>Navidad 3D PRO · Una experiencia mágica</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <header class="topbar">
+    <a class="logo" href="#"><span>✦</span> NAVIDAD <b>3D PRO</b></a>
+    <div class="top-actions">
+      <span class="live-dot"></span><span class="edition">EXPERIENCIA NAVIDEÑA · 2026</span>
+      <button class="icon-btn" id="themeBtn" title="Cambiar ambiente" aria-label="Cambiar ambiente">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="overline"><span class="line"></span> UNA EXPERIENCIA PARA COMPARTIR</p>
+        <h1>La magia<br>de la <em>Navidad.</em></h1>
+        <p class="lead">Un pequeño lugar lleno de luz, buenos deseos y momentos especiales. La magia comienza cuando tú la compartes.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-gold" id="surpriseBtn">Descubrir sorpresa <span>✧</span></button>
+          <button class="btn btn-glass" id="musicBtn"><span id="musicIcon">♫</span> <span id="musicLabel">Activar música</span></button>
+        </div>
+        <div class="mini-stats">
+          <div><b id="daysLeft">23</b><span>DÍAS PARA NAVIDAD</span></div>
+          <i></i>
+          <div><b>∞</b><span>BUENOS DESEOS</span></div>
+        </div>
+      </div>
+
+      <div class="visual">
+        <div class="halo halo-one"></div><div class="halo halo-two"></div>
+        <div class="floating-star fs1">✦</div><div class="floating-star fs2">✧</div>
+        <div class="floating-star fs3">✦</div><div class="floating-star fs4">✧</div>
+        <div class="tree-scene" id="treeScene">
+          <div class="tree-aura"></div>
+          <div class="star-top">★</div>
+          <div class="tree-part part1"></div><div class="tree-part part2"></div><div class="tree-part part3"></div><div class="tree-part part4"></div>
+          <div class="tree-trunk"></div>
+          <div class="garland garland1"></div><div class="garland garland2"></div><div class="garland garland3"></div>
+          <div class="bulbs">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="bauble b1"></span><span class="bauble b2"></span><span class="bauble b3"></span><span class="bauble b4"></span><span class="bauble b5"></span><span class="bauble b6"></span>
+        </div>
+        <div class="rudolph">
+          <div class="antler antlerL"></div><div class="antler antlerR"></div>
+          <div class="head">
+            <span class="ear earL"></span><span class="ear earR"></span>
+            <span class="eye eyeL"></span><span class="eye eyeR"></span>
+            <span class="muzzle"></span><span class="nose"></span>
+          </div>
+          <div class="scarf"></div><div class="rudolph-name">RODOLFO</div>
+        </div>
+        <button class="present" id="presentBtn" aria-label="Abrir regalo">
+          <span class="present-lid"></span><span class="present-box"></span><span class="ribbon-v"></span><span class="ribbon-h"></span><span class="bow"></span><span class="present-glint">✦</span>
+        </button>
+        <div class="platform"></div>
+        <div class="scene-caption">✦ TOCA EL REGALO ✦</div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="wish-panel glass-panel">
+        <div class="panel-heading"><span class="panel-icon">✉</span><div><small>MENSAJE PERSONALIZADO</small><h2>Un deseo para alguien especial</h2></div></div>
+        <label for="personName">¿A quién va dirigida esta tarjeta?</label>
+        <input id="personName" maxlength="35" placeholder="Escribe un nombre...">
+        <label for="customMessage">Tu mensaje navideño</label>
+        <textarea id="customMessage" rows="3" maxlength="260">Que esta Navidad llene tu hogar de alegría, tu corazón de paz y tus días de momentos inolvidables. ¡Nunca dejes de soñar!</textarea>
+        <div class="panel-actions">
+          <button class="btn btn-gold" id="updateCard">Actualizar tarjeta</button>
+          <button class="btn btn-outline" id="copyBtn">Copiar mensaje</button>
+        </div>
+        <p class="feedback" id="copyFeedback" aria-live="polite"></p>
+      </article>
+
+      <article class="control-panel glass-panel">
+        <div class="panel-heading"><span class="panel-icon">✧</span><div><small>CENTRO DE CONTROL</small><h2>Personaliza la magia</h2></div></div>
+        <div class="control-row"><div><b>Nieve animada</b><small>Copos cayendo en pantalla</small></div><label class="switch"><input id="snowToggle" type="checkbox" checked><span></span></label></div>
+        <div class="control-row"><div><b>Luces del árbol</b><small>Destellos de colores</small></div><label class="switch"><input id="lightsToggle" type="checkbox" checked><span></span></label></div>
+        <div class="control-row"><div><b>Modo noche</b><small>Ambiente más oscuro</small></div><label class="switch"><input id="nightToggle" type="checkbox"><span></span></label></div>
+        <div class="control-row"><div><b>Intensidad de nieve</b><small>Más o menos copos</small></div><input id="snowRange" type="range" min="20" max="180" value="95"></div>
+        <button class="btn btn-outline full" id="fireworksBtn">✺ Lanzar fuegos artificiales</button>
+      </article>
+    </section>
+
+    <section class="bottom-message">
+      <span class="bottom-star">✦</span>
+      <p>Que la magia no dure solamente una noche,<br><em>que te acompañe durante todo el año.</em></p>
+      <span class="bottom-star">✦</span>
+    </section>
+  </main>
+
+  <footer><span>DISEÑADO CON ESPÍRITU NAVIDEÑO</span><span>FELICES FIESTAS · <b>2026</b></span></footer>
+
+  <div class="modal" id="messageModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+      <div class="modal-deco">🎄 ✨ 🎁</div>
+      <small>UN DESEO ESPECIAL PARA TI</small>
+      <h2 id="modalTitle">¡Feliz Navidad!</h2>
+      <p id="modalText">Que nunca falten motivos para sonreír, personas con quienes compartir y sueños por cumplir.</p>
+      <div class="modal-sign">Con cariño <span>✦</span></div>
+      <button class="btn btn-gold" id="modalOk">¡Qué bonito!</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <audio id="christmasAudio" loop preload="none">
+    <source src="{{ url_for('static', filename='audio/rodolfo.mp3') }}" type="audio/mpeg">
+  </audio>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
